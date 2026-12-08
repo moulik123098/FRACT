@@ -1,0 +1,2 @@
+/usr/bin/ar qc libfract_week1_lib.a CMakeFiles/fract_week1_lib.dir/src/target.cpp.o CMakeFiles/fract_week1_lib.dir/src/mutator.cpp.o CMakeFiles/fract_week1_lib.dir/src/fuzzer.cpp.o
+/usr/bin/ranlib libfract_week1_lib.a
