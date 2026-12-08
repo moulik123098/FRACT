@@ -1,3 +1,4 @@
+
 # FRACT — Week 1
 
 Simple C++17 implementation for Week 1:
