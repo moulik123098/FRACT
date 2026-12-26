@@ -1,0 +1,12 @@
+{
+  "name": "parser_bug1_libfuzzer",
+  "target": "./build/targets/packet_parser_bug1_libfuzzer",
+  "target_name": "packet_parser_bug1",
+  "fuzzer": "libfuzzer",
+  "seeds": "./targets/toy/packet_parser/seeds",
+  "timeout_seconds": 60,
+  "trials": 5,
+  "seed_base": 1,
+  "cpus": [0, 1, 2, 3],
+  "output_dir": "./results/parser_bug1_libfuzzer"
+}

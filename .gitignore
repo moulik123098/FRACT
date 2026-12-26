@@ -1,0 +1,6 @@
+build/
+results/
+targets/fuzzer_test_suite/
+.DS_Store
+*.o
+*.a

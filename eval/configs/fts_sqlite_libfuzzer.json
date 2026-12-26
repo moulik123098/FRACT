@@ -1,0 +1,13 @@
+{
+  "name": "fts_sqlite_libfuzzer",
+  "target": "./build/fts/sqlite-2016-11-14/sqlite-2016-11-14-fsanitize_fuzzer",
+  "target_name": "sqlite-2016-11-14",
+  "fuzzer": "libfuzzer",
+  "seeds": "./build/fts/sqlite-2016-11-14/seeds",
+  "timeout_seconds": 10,
+  "trials": 3,
+  "seed_base": 1,
+  "cpus": [0, 1, 2],
+  "extra_args": ["-dict=./targets/fuzzer_test_suite/sqlite-2016-11-14/sql.dict"],
+  "output_dir": "./results/fts_sqlite_libfuzzer"
+}

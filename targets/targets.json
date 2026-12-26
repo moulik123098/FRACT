@@ -1,0 +1,65 @@
+{
+  "targets": [
+    {
+      "name": "magic_value",
+      "kind": "toy",
+      "modes": ["asan", "libfuzzer", "afl"],
+      "ground_truth": "targets/toy/magic_value/GROUND_TRUTH.md",
+      "seeds": "targets/toy/magic_value/seeds",
+      "status": "built_and_verified"
+    },
+    {
+      "name": "checksum",
+      "kind": "toy",
+      "modes": ["asan", "libfuzzer", "afl"],
+      "ground_truth": "targets/toy/checksum/GROUND_TRUTH.md",
+      "seeds": "targets/toy/checksum/seeds",
+      "status": "built_and_verified"
+    },
+    {
+      "name": "nested",
+      "kind": "toy",
+      "modes": ["asan", "libfuzzer", "afl"],
+      "ground_truth": "targets/toy/nested/GROUND_TRUTH.md",
+      "seeds": "targets/toy/nested/seeds",
+      "status": "built_and_verified"
+    },
+    {
+      "name": "callchain",
+      "kind": "toy",
+      "modes": ["asan", "libfuzzer", "afl"],
+      "ground_truth": "targets/toy/callchain/GROUND_TRUTH.md",
+      "seeds": "targets/toy/callchain/seeds",
+      "status": "built_and_verified"
+    },
+    {
+      "name": "packet_parser",
+      "kind": "toy",
+      "modes": ["asan", "libfuzzer", "afl"],
+      "ground_truth": "targets/toy/packet_parser/GROUND_TRUTH.md",
+      "seeds": "targets/toy/packet_parser/seeds",
+      "status": "built_and_verified"
+    },
+    {
+      "name": "re2-2014-12-09",
+      "kind": "fuzzer_test_suite",
+      "modes": ["libfuzzer", "afl"],
+      "ground_truth": "targets/fuzzer_test_suite/re2-2014-12-09/README.md",
+      "status": "built_libfuzzer_and_afl_verified"
+    },
+    {
+      "name": "sqlite-2016-11-14",
+      "kind": "fuzzer_test_suite",
+      "modes": ["libfuzzer", "afl"],
+      "ground_truth": "targets/fuzzer_test_suite/sqlite-2016-11-14/README.md",
+      "status": "built_libfuzzer_and_afl_verified"
+    },
+    {
+      "name": "c-ares-CVE-2016-5180",
+      "kind": "fuzzer_test_suite",
+      "modes": ["libfuzzer"],
+      "ground_truth": "targets/fuzzer_test_suite/c-ares-CVE-2016-5180/README.md",
+      "status": "build_failed_missing_aclocal"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "fts_re2_libfuzzer",
+  "target": "./build/fts/re2-2014-12-09/re2-2014-12-09-fsanitize_fuzzer",
+  "target_name": "re2-2014-12-09",
+  "fuzzer": "libfuzzer",
+  "seeds": "./build/fts/re2-2014-12-09/seeds",
+  "timeout_seconds": 10,
+  "trials": 3,
+  "seed_base": 1,
+  "cpus": [0, 1, 2],
+  "output_dir": "./results/fts_re2_libfuzzer"
+}

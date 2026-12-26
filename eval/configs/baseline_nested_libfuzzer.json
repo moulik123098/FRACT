@@ -1,0 +1,12 @@
+{
+  "name": "baseline_nested_libfuzzer",
+  "target": "./build/targets/nested_libfuzzer",
+  "target_name": "nested",
+  "fuzzer": "libfuzzer",
+  "seeds": "./targets/toy/nested/seeds",
+  "timeout_seconds": 300,
+  "trials": 5,
+  "seed_base": 1,
+  "cpus": [0, 1, 2, 3],
+  "output_dir": "./results/baseline_nested_libfuzzer"
+}

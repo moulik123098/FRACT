@@ -1,0 +1,12 @@
+{
+  "name": "aa_parser_bug1_aflpp",
+  "target": "./build/targets/packet_parser_bug1_afl",
+  "target_name": "packet_parser_bug1",
+  "fuzzer": "aflpp",
+  "seeds": "./targets/toy/packet_parser/seeds",
+  "timeout_seconds": 60,
+  "trials": 20,
+  "seed_base": 100,
+  "cpus": [0, 1, 2, 3],
+  "output_dir": "./results/aa_parser_bug1_aflpp"
+}

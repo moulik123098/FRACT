@@ -1,0 +1,12 @@
+{
+  "name": "baseline_callchain_aflpp",
+  "target": "./build/targets/callchain_afl",
+  "target_name": "callchain",
+  "fuzzer": "aflpp",
+  "seeds": "./targets/toy/callchain/seeds",
+  "timeout_seconds": 300,
+  "trials": 5,
+  "seed_base": 1,
+  "cpus": [0, 1, 2, 3],
+  "output_dir": "./results/baseline_callchain_aflpp"
+}
