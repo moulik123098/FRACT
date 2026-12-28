@@ -1,12 +1,9 @@
 add_library(fract_runner_lib STATIC
-    ../../src/common/simple_json.cpp
-    adapters/aflpp_adapter.cpp
-    adapters/libfuzzer_adapter.cpp
+    adapters.cpp
     runner.cpp
 )
 target_include_directories(fract_runner_lib PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../src/common
 )
 target_link_libraries(fract_runner_lib PUBLIC fract_stats)
 target_compile_options(fract_runner_lib PRIVATE -Wall -Wextra -Wpedantic)

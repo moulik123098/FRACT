@@ -1,6 +1,6 @@
 #pragma once
 
-#include "adapters/fuzzer_adapter.hpp"
+#include "adapters.hpp"
 
 #include <cstdint>
 #include <string>
@@ -12,7 +12,7 @@ struct RunConfig {
     std::string name;
     std::string target;
     std::string target_name;
-    std::string fuzzer;  // "aflpp" | "libfuzzer"
+    std::string fuzzer;  // "aflpp" or "libfuzzer"
     std::string seeds;
     std::string output_dir;
     int timeout_seconds = 60;
@@ -20,7 +20,6 @@ struct RunConfig {
     int seed_base = 1;
     std::vector<int> cpus;
     std::vector<std::string> extra_args;
-    uint64_t memory_limit_mb = 0;  // 0 = unlimited
 };
 
 struct AADiagnostic {
@@ -55,36 +54,17 @@ struct CompareResult {
     BaselineGroupStats b;
 };
 
-/**
- * @brief Compares two summary.csv files (preserving censored timeout runs)
- * using median, IQR, Vargha-Delaney A12, and Mann-Whitney U.
- */
-CompareResult compare_summaries(const std::string& csv_a_path,
-                                const std::string& csv_b_path);
-
-/**
- * @brief Loads a JSON run config and enforces harness invariants:
- * - target exists and is executable
- * - seeds directory exists and contains at least one regular file
- * - timeout_seconds > 0, trials > 0
- * - cpus non-empty and within [0, hardware_concurrency)
- */
 RunConfig load_and_validate_config(const std::string& config_path);
 
-/**
- * @brief Executes all configured trials, writing summary.csv, timeseries.csv,
- * metadata.json, and per-trial directories under cfg.output_dir.
- */
-std::vector<TrialSummary> execute_experiment(const RunConfig& cfg,
-                                             const std::string& command_line);
+std::vector<TrialResult> execute_experiment(const RunConfig& cfg,
+                                            const std::string& command_line);
 
-/**
- * @brief Reads summary.csv and evaluates an A/A false-positive check via
- * random 50/50 splits using Mann-Whitney U and Vargha-Delaney A12.
- */
 AADiagnostic analyze_aa_csv(const std::string& summary_csv_path,
                             int splits = 1000,
                             uint64_t rng_seed = 1,
                             const std::string& out_csv_path = "");
+
+CompareResult compare_summaries(const std::string& csv_a_path,
+                                const std::string& csv_b_path);
 
 }  // namespace fract::eval
